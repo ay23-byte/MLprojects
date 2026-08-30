@@ -38,15 +38,52 @@ class ModelTrainer:
             models = {
                  "Gradient Boosting":GradientBoostingRegressor(),
                  "Linear Regression": LinearRegression(),
-                 "K-Neighbors Classifier": KNeighborsRegressor(),
+                 "K-Neighbour Regression": KNeighborsRegressor(),
                  "Decision Tree": DecisionTreeRegressor(),
                  "Random Forest Regressor": RandomForestRegressor(),
-                 "XGBClassifier": XGBRegressor(), 
-                 "CatBoosting Classifier": CatBoostRegressor(verbose=False),
-                 "AdaBoost Classifier": AdaBoostRegressor()
+                 "XGBRegressor": XGBRegressor(),
+                 "CatBoosting Regressor": CatBoostRegressor(verbose=False),
+                 "Adaboost Regressor": AdaBoostRegressor()
             }
-            model_report:dict=evaluate_models(X_train=X_train,X_test=X_test,y_train=y_train,y_test=y_test,
-                                             models=models)
+            params = {
+                "Decision Tree": {
+                    'criterion': ['squared_error', 'absolute_error', 'poisson']
+                },
+                "Random Forest Regressor": {
+                    'n_estimators': [8, 16, 32, 64, 128, 256],
+                    'max_features': ['sqrt', 'log2', None],
+                },
+                "Gradient Boosting":{
+                    'learning_rate':[.1,.01,.05,.001],
+                    'subsample':[0.6,.7,.75,.8,.85,.9],
+                    'n_estimators': [8, 16, 32, 64, 128, 256]
+                },
+                "Linear Regression":{},
+                "K-Neighbour Regression":{
+                    'n_neighbors':[5,7,9,11]
+                },
+                "XGBRegressor":{
+                   'n_estimators': [8, 16, 32, 64, 128, 256],
+                   'learning_rate':[.1,.01,.05,.001]
+                },
+                "CatBoosting Regressor":{
+                    'depth':[6,8,10],
+                    'learning_rate':[.1,.01,.05,.001],
+                    'iterations':[30,50,100]
+                },
+                "Adaboost Regressor":{
+                     'learning_rate':[.1,.01,.05,.001],
+                     'n_estimators': [8, 16, 32, 64, 128, 256]
+                }
+            }
+            model_report: dict = evaluate_models(
+                X_train=X_train,
+                X_test=X_test,
+                y_train=y_train,
+                y_test=y_test,
+                models=models,
+                params=params,
+            )
 
             best_model_score=max(sorted(model_report.values()))
 
