@@ -7,4 +7,5 @@ jupyter
 ipykernel
 xgboost
 catboost
+dill
 -e .
