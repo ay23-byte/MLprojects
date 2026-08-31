@@ -89,14 +89,14 @@ class DataTransformation:
 
             logging.info(f"Applying preprocessing object in training dataframeand testing dataframe.")
 
+            input_feature_train_arr=preprocessor_obj.fit_transform(input_feature_train_df)
+            input_feature_test_arr=preprocessor_obj.transform(input_feature_test_df)
+
+            # Save the fitted transformer, not the empty ColumnTransformer.
             save_object(
                 file_path=self.data_transformation_config.preprocessor_obj_path,
                 obj=preprocessor_obj
-
             )
-
-            input_feature_train_arr=preprocessor_obj.fit_transform(input_feature_train_df)
-            input_feature_test_arr=preprocessor_obj.transform(input_feature_test_df)
 
             train_arr = np.c_[
                 input_feature_train_arr, np.array(target_feature_train_df)
